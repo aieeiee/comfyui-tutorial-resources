@@ -1,0 +1,9 @@
+{
+  "prompt": {
+    "1": {"class_type": "LoadImage", "inputs": {"image": "ewai28_retouch_20261220/first-shot.png"}},
+    "2": {"class_type": "LoadImage", "inputs": {"image": "ewai28_retouch_20261220/aligned-empty-seat.png"}},
+    "3": {"class_type": "LoadImageMask", "inputs": {"image": "ewai28_retouch_20261220/seat-mask.png", "channel": "red"}},
+    "4": {"class_type": "ImageCompositeMasked", "inputs": {"destination": ["1", 0], "source": ["2", 0], "mask": ["3", 0], "x": 0, "y": 0, "resize_source": false}},
+    "5": {"class_type": "SaveImage", "inputs": {"images": ["4", 0], "filename_prefix": "ewai/drama02/retouch/empty-seat"}}
+  }
+}

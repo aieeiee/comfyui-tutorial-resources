@@ -1,0 +1,16 @@
+빈자리만 보정하는 추가 실습
+
+기존 workflows와 results에는 영상에서 비교한 생성 실습이 그대로 들어 있습니다.
+이 폴더의 PNG는 첫 컷의 얼굴, 손, 리모컨과 벽을 살리기 위해 빈자리만 합성한 결과입니다.
+
+첫 컷은 results/02A-before.png입니다.
+ComfyUI의 Load Image 두 개로 첫 컷과 aligned-empty-seat.png를 불러오세요.
+Load Image (as Mask)에서 seat-mask.png를 읽고 red 채널을 선택하세요.
+Image Composite Masked에 첫 컷을 destination, 맞춘 빈자리 사진을 source, 마스크를 mask로 연결합니다.
+x와 y는 0, resize_source는 끄고 출력은 Save Image에 연결합니다.
+aligned-empty-seat.png에는 미리 맞춘 위치와 밝기가 반영돼 있습니다.
+
+함께 들어 있는 prompt.comfy-api.json은 이번 결과를 만든 API 요청입니다.
+API로 재실행하려면 ComfyUI 입력 폴더의 ewai28_retouch_20261220 아래에 첫 컷을 first-shot.png로,
+같은 폴더에 aligned-empty-seat.png와 seat-mask.png를 놓으세요.
+output.png와 비교하면 됩니다.

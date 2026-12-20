@@ -1,0 +1,37 @@
+〈두 장〉 실습 안내
+
+영상에서 쓴 이미지와 워크플로우를 단계별로 넣었습니다.
+
+1. 인물 사진 만들기
+workflows/02-jian-seated.json을 ComfyUI에서 엽니다. 사진1에 input/ewai28_rb4/jian.png를 올리고 첫 스위치만 켭니다. 중앙의 프롬프트를 확인하고 실행하세요. 영상의 실습 결과는 results/02-jian-seated.png입니다.
+
+2. 배경 사진 만들기
+ComfyUI의 File → Open에서 workflows/booth01.graph.json을 엽니다. 위쪽 프롬프트는 정면의 빈 사진관과 벤치를 설명합니다. 아래쪽은 빼고 싶은 요소입니다. 생성 결과인 input/ewai28_rb4/booth.png를 그대로 다음 단계에 써도 됩니다.
+
+3. 첫 컷과 다음 컷 만들기
+02A-before.json에는 배경, 지안, 미경 순서로 사진을 올리고 앞의 세 칸을 켭니다. 02B-after.json은 배경과 지안으로 다음 컷을 새로 만드는 예제입니다. 02B-from-A.json에는 첫 컷을 사진1에 넣고 한 칸만 켭니다. 그대로 실습하려면 input/ewai28_rb4/before.png를 넣으세요.
+
+4. 붙여서 확인하기
+results 폴더의 02A-before.png와 두 가지 다음 컷을 같은 크기로 번갈아 보세요. 딸의 손과 무릎, 벤치 끝을 봅니다. 자신의 대본으로 할 때는 인물 원본과 배경을 바꾸고 관객이 볼 동작과 자리를 프롬프트에 적습니다.
+
+처음 실행할 때
+묶음의 input/ewai28_rb4 폴더를 ComfyUI input 폴더에 넣거나, 해당 파일을 브라우저에서 직접 업로드해 Load Image에서 선택하세요. 워크플로우에는 생성 모델이 들어 있지 않습니다. 촬영 환경은 배경에 Qwen-Image 2.1, 인물·합성·편집에 MiniMax H3를 사용했습니다. 로더의 모델 이름과 필요한 노드를 먼저 확인하세요. 환경이 달라 아직 생성할 수 없더라도 results 이미지로 비교를 따라 할 수 있습니다.
+
+모델과 노드 준비
+• H3 예제 4개는 번역 켜짐, 증강 꺼짐, 시드 고정 상태입니다. 서버의 로더에서 모델을 확인하세요.
+  H3 Image: minimax_h3_image_pruned_w4a8.safetensors
+  H3 텍스트 인코더: qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors
+  H3 VAE: minimax_h3_image_vae_fp16.safetensors
+  한국어 번역: gemma4_e4b_it_fp8_scaled.safetensors
+  H3 워크플로우의 VRAM_Debug는 ComfyUI-KJNodes에서 제공됩니다.
+• Qwen-Image 2.1 예제는 이 수업에서 사용한 ComfyUI 0.48.0의 파일 열기로 불러올 수 있습니다.
+  위/아래 텍스트 입력과 Empty Latent Image의 1344×768을 확인하세요.
+  Qwen 모델: qwen_image_2.1_int8_convrot.safetensors
+  Qwen 텍스트 인코더: qwen3vl_8b_int8_convrot.safetensors
+  Qwen VAE: qwen_image_2.1_vae_bf16.safetensors
+• 미리보기가 비어 있으면 ComfyUI 서버에 이미지가 있는지 먼저 확인하세요.
+  input/ewai28_rb4 폴더를 서버의 ComfyUI/input 아래에 복사하거나 파일 업로드 후 올린 이름을 다시 선택합니다.
+  업로드한 파일이 화면에 보여도 위쪽의 ‘사진N 쓰기’ 스위치가 꺼져 있으면 모델에 전달되지 않습니다.
+• ‘결과 크기를 사진1과 같게’는 사진1을 약 4MP로 맞춘 뒤 그 크기를 사용합니다.
+  예제 배경 원본은 1344×768이고, 첫 컷과 다음 컷의 저장 결과는 2720×1536입니다.
+• 실습 결과 PNG에는 촬영/제작 당시 실행 기록이 남아 있습니다. 파일명, 경로와 같은 설정 차이 및 재실행 시의 생성 편차를 확인할 수 있도록 예시를 함께 제공했습니다.

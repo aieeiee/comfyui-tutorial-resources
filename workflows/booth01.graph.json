@@ -1,0 +1,106 @@
+{
+  "u": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "ms": {
+    "class_type": "ModelSamplingFlux",
+    "inputs": {
+      "model": [
+        "u",
+        0
+      ],
+      "max_shift": 0.693548,
+      "base_shift": 0.5,
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "c": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "te": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "c",
+        0
+      ],
+      "prompt": "Text-free generated frame. A straight-on eye-level medium wide film still of the inside of a tiny self-portrait photo booth in Seoul, no people. Shot by the booth camera squarely facing a plain warm muted ochre plaster back wall. Minimalist Korean independent film, warm analog film grain. One single simple dark forest-green vinyl upholstered backless bench for two facing the viewer horizontally in front of the wall, its empty long front edge running straight along the lower fifth of the image. Both rounded corners of the seat visible. Perfectly bare uninterrupted green seat cushion. A heavy gathered dark pine green velvet curtain only at the far LEFT edge covers the leftmost fourteen percent of the frame all the way to the floor. A single small silver double coat hook fixed high on the RIGHT part of the plaster wall above the right seat, clearly visible. Warm soft frontal diffused light, subtle falloff, dark moody shadows, lived-in vintage matte textures. Tight horizontal framing with ample plain wall behind where two faces will go, level horizon, perfectly symmetrical camera, cinematic 35mm.",
+      "negative_prompt": "text, lettering, captions, logo, collage, watermark, illustration, duplicate picture, picture grid, distorted face, gore, injury, objects on seat, bag, remote, people, portrait, frames, poster, mirror, panel, wall trim, text, screen, window, multiple curtains, furniture legs, table, cushions, pillows, chair backs, high contrast, vignette",
+      "resolution": 1344
+    }
+  },
+  "e": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "batch_size": 1
+    }
+  },
+  "k": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "ms",
+        0
+      ],
+      "positive": [
+        "te",
+        0
+      ],
+      "negative": [
+        "te",
+        1
+      ],
+      "latent_image": [
+        "e",
+        0
+      ],
+      "seed": 1402190,
+      "steps": 40,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "v": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "d": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "k",
+        0
+      ],
+      "vae": [
+        "v",
+        0
+      ]
+    }
+  },
+  "s": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "d",
+        0
+      ],
+      "filename_prefix": "orch_pilot/ewai02_booth01_RB4/booth01"
+    }
+  }
+}
